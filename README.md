@@ -20,6 +20,9 @@ cd mister-landing
 | `thank.html` | misterconfessions.com/thank | דף תודה |
 | `upsell.html` | misterconfessions.com/upsell | אפסייל אחרי קנייה |
 | `yz.html` | misterconfessions.com/yz | היזיזה הראשונה שלי (דף זמני, ניב בונה) |
+| `thankyz.html` | misterconfessions.com/thankyz | דף תודה של היזיזה הראשונה שלי |
+
+דפי התודה סופרים רכישה בפיקסל ברגע שנכנסים אליהם, אז לא נכנסים אליהם סתם לבדיקה.
 
 דף חדש = קובץ HTML חדש בשורש. השם שלו הוא הכתובת, בלי `.html`.
 

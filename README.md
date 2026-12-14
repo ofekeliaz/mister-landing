@@ -12,6 +12,17 @@ cd mister-landing
 
 כרגע יש כאן `index.html` זמני (דף "בקרוב"). אפשר פשוט למחוק אותו ולהעלות את הדף במקומו.
 
+## הדפים באתר
+
+| קובץ | כתובת | מה זה |
+|---|---|---|
+| `index.html` | misterconfessions.com | הניודס הראשון שלי |
+| `thank.html` | misterconfessions.com/thank | דף תודה |
+| `upsell.html` | misterconfessions.com/upsell | אפסייל אחרי קנייה |
+| `yz.html` | misterconfessions.com/yz | היזיזה הראשונה שלי (דף זמני, ניב בונה) |
+
+דף חדש = קובץ HTML חדש בשורש. השם שלו הוא הכתובת, בלי `.html`.
+
 ## מה אפשר להעלות לכאן
 
 **אתר סטטי (HTML/CSS/JS)** — הכי פשוט. שימו `index.html` בשורש הריפו, לצד כל קובץ CSS/JS/תמונה. Vercel מגיש את זה כמו שהוא, בלי שום הגדרה.

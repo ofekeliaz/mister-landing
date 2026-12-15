@@ -761,11 +761,15 @@
   /* who is counted:
      - a buyer back from the checkout (an order number in the address): once per order; the order is remembered in the
        visit, so his own reload of the cleaned address sends nothing more;
-     - anyone opening the page by its address, with no order in this visit: every load (so Niv sees it in Pixel Helper). */
+     - no order number, no purchase (Ofek, 15.12.26: such visits were counted in Meta as sales). To see the event in
+       Pixel Helper open the page with ?order_number=TEST-1.
+     The value is what was really paid (value= from the checkout); the price of the course is only the fallback. */
+  var paid = Number(q.get('value'));
+  if (isFinite(paid) && paid > 0) VALUE = paid;
   var KEY = 'mister_purchase_' + order, ANY = 'mister_purchase_counted', LAST = 'mister_purchase_last', SEEN = 'mister_upsell_seen';
   var counted = false;
   try { counted = order ? sessionStorage.getItem(KEY) === '1' : !!sessionStorage.getItem(LAST); } catch (e) {}
-  if (!counted) fbq('trackSingle', PIXEL, 'Purchase', { value: VALUE, currency: CURRENCY, content_name: 'הניודס הראשון שלי',
+  if (order && !counted) fbq('trackSingle', PIXEL, 'Purchase', { value: VALUE, currency: CURRENCY, content_name: 'הניודס הראשון שלי',
     content_ids: ['first-nudes'], content_type: 'product', num_items: 1 }, { eventID: 'evt_' + (order || ('upsell_' + Date.now())) });
   try { sessionStorage.setItem(SEEN, '1'); } catch (e) {}
   var tries = 0, iv = setInterval(function () {

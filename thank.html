@@ -26,8 +26,9 @@
   window.fbq.disablePushState = true;
   fbq('init', PIXEL, order ? { external_id: order } : {});
   fbq('track', 'PageView');
-  /* a Purchase on every arrival here (Niv, 12.11.26: "אין בדף תודה איוונט רכישה"; Mister's side sends only buyers from
-     the campaign to this page): once per order, or, when no order number came back, once per visit */
+  /* a Purchase on arrival here (Niv, 12.11.26: "אין בדף תודה איוונט רכישה"; Mister's side sends only buyers from
+     the campaign to this page): once per order. No order number, no purchase (Ofek, 15.12.26: such visits were counted
+     in Meta as sales). value= is what was really paid */
   /* bundle=1 means this is the upsell bundle, bought through the regular checkout because the one-click charge did not
      happen (a card that needs authentication, PayPal, or half an hour gone by). That purchase has to be counted here:
      mister.cyou carries no pixel of its own, and until 22.11.26 it was counted nowhere at all. It is a DIFFERENT
@@ -45,10 +46,9 @@
   var purchase = bundle
     ? { value: (isFinite(bundleValue) && bundleValue > 0) ? bundleValue : VALUE, currency: CURRENCY,
         content_name: 'באנדל היזיז המלא', content_ids: ['yaziz-bundle'], content_type: 'product', num_items: 5 }
-    : { value: VALUE, currency: CURRENCY, content_name: 'הניודס הראשון שלי',
+    : { value: (isFinite(bundleValue) && bundleValue > 0) ? bundleValue : VALUE, currency: CURRENCY, content_name: 'הניודס הראשון שלי',
         content_ids: ['first-nudes'], content_type: 'product', num_items: 1 };
-  if (!counted) fbq('trackSingle', PIXEL, 'Purchase', purchase,
-    { eventID: 'evt_' + (order || ((bundle ? 'bundle_' : 'thank_') + Date.now())) });
+  if (order && !counted) fbq('trackSingle', PIXEL, 'Purchase', purchase, { eventID: 'evt_' + order });
   var tries = 0, iv = setInterval(function () {
     var ready = window.fbq && window.fbq.callMethod;
     if (!ready && ++tries !== 200) return;

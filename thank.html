@@ -133,6 +133,130 @@
   <div class="card">
     <img class="logo" src="assets/logo.png" alt="מיסטר קונפשנס" width="306" height="306">
     <span class="badge">&#10004; התשלום עבר בהצלחה</span>
+    <!-- NSV:START -->
+<!-- the upgrade questionnaire (Niv, 13.12.2026): answers go to the tab "שאלון שדרוג" in the presenter's sheet,
+     through niv-crm.fly.dev/api/survey (crm/survey.py). Built by survey/snippet.py; the words: crm/survey_texts.py. -->
+<style>#nsv{max-width:480px;margin:2px auto 30px;direction:rtl}
+#nsv[dir=ltr],#nsv[dir=ltr] .nsv,#nsv[dir=ltr] textarea{direction:ltr;text-align:left}
+#nsv[hidden],#nsv [hidden]{display:none!important}
+#nsv .nsv-top{margin:0 0 14px;text-align:center;font-family:inherit;font-weight:900;font-size:27px;line-height:1.3;color:var(--nsv-d)}
+#nsv .nsv-done{margin:0;text-align:center;font-family:inherit;font-weight:800;font-size:17px;line-height:1.5;color:#2f8a3c}
+.nsv{position:relative;max-width:480px;margin:0 auto;text-align:right;direction:rtl;border:2px solid var(--nsv-a);border-radius:16px;overflow:hidden;background:#fff;font-family:inherit}
+.nsv .nsv-h{background:var(--nsv-a);color:#fff;font-weight:800;font-size:18px;line-height:1.45;padding:13px 18px;text-align:center;margin:0}
+.nsv form{padding:16px 16px 18px;margin:0}
+.nsv .nsv-q{display:block;margin:0 0 16px}
+.nsv .nsv-t{display:flex;gap:9px;align-items:flex-start;font-size:17px;font-weight:700;line-height:1.5;color:var(--nsv-d);margin:0 0 8px}
+.nsv .nsv-n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--nsv-a);color:#fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.nsv textarea{display:block;width:100%;box-sizing:border-box;min-height:84px;resize:vertical;border:1.5px solid #cfc7cc;border-radius:12px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.5;color:#111;background:#fcfbfb;direction:rtl;text-align:right;margin:0}
+.nsv textarea:focus{outline:none;border-color:var(--nsv-a);background:#fff;box-shadow:0 0 0 3px var(--nsv-r)}
+.nsv .nsv-hp{position:absolute;top:0;right:0;width:1px;height:1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.nsv .nsv-b{display:block;width:100%;margin:6px 0 0;padding:15px 12px 16px;border:0;border-radius:14px;background:#61ce70;color:#fff;font:inherit;font-weight:800;font-size:20px;line-height:1.3;cursor:pointer;box-shadow:0 5px 0 #3f9f4d;text-shadow:0 1px 1px rgba(20,80,32,.45);-webkit-appearance:none;appearance:none}
+.nsv .nsv-b:active{transform:translateY(2px)}
+.nsv .nsv-b[disabled]{opacity:.7;cursor:default}
+.nsv .nsv-m{font-size:15px;line-height:1.5;margin:12px 0 0;text-align:center;color:#a1182a}
+@media(max-width:520px){#nsv .nsv-top{font-size:24px}.nsv .nsv-t{font-size:16px}.nsv .nsv-h{font-size:17px;padding:12px 14px}.nsv form{padding:14px 12px 16px}}</style>
+<div id="nsv" dir="rtl" data-key="mister" data-api="https://niv-crm.fly.dev/api/survey" style="--nsv-a:#1683d6;--nsv-d:#0a2540;--nsv-r:rgba(22,131,214,.16)">
+ <p class="nsv-top">רגע אחד לפני שהקורס אצלך:</p>
+ <div class="nsv">
+  <p class="nsv-h">אנחנו משדרגים את התוכן של הקורס,<br>התשובות שלך יכוונו אותנו (2 דק' מילוי)</p>
+  <form novalidate>
+    <label class="nsv-q"><span class="nsv-t"><span class="nsv-n">1</span><span>מה היה הדבר שהכי תפס אותך ב״הניודס הראשון שלי״?</span></span><textarea name="a1" rows="3"></textarea></label>
+    <label class="nsv-q"><span class="nsv-t"><span class="nsv-n">2</span><span>מה הבעיה שהכי מפריעה לך כרגע וקיווית שהקורס יפתור עבורך?</span></span><textarea name="a2" rows="3"></textarea></label>
+    <label class="nsv-q"><span class="nsv-t"><span class="nsv-n">3</span><span>מה כבר יצא לך לנסות בעבר כדי לפתור את הבעיה?</span></span><textarea name="a3" rows="3"></textarea></label>
+    <label class="nsv-q"><span class="nsv-t"><span class="nsv-n">4</span><span>אם הבעיה תיפתר, מה ישתנה אצלך בחיים?</span></span><textarea name="a4" rows="3"></textarea></label>
+    <input type="text" name="hp" class="nsv-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="nsv-b" data-wait="שולח...">שליחת התשובות</button>
+    <p class="nsv-m nsv-empty" hidden>אפשר לענות גם רק על חלק מהשאלות, אבל לפחות על אחת.</p>
+    <p class="nsv-m nsv-err" hidden>משהו השתבש בשליחה. אפשר לנסות שוב.</p>
+  </form>
+ </div>
+ <p class="nsv-done" hidden>&#10004; תודה רבה! התשובות שלך התקבלו.</p>
+</div>
+<script>(function () {
+  var root = document.getElementById("nsv");
+  if (!root) return;
+  var KEY = root.getAttribute("data-key"), API = root.getAttribute("data-api");
+  var form = root.querySelector("form"), btn = root.querySelector(".nsv-b");
+  var top = root.querySelector(".nsv-top"), box = root.querySelector(".nsv"), okLine = root.querySelector(".nsv-done");
+  var msgEmpty = root.querySelector(".nsv-empty"), msgErr = root.querySelector(".nsv-err");
+  /* the line above the questionnaire speaks in the page's own heading font (the h1 of the same card, which is
+     parsed only after this script, hence the wait) */
+  function headFont() {
+    try {
+      var head = root.parentNode ? root.parentNode.querySelector("h1") : null;
+      if (head) top.style.fontFamily = getComputedStyle(head).fontFamily;
+    } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", headFont); else headFont();
+  /* some pages clean their address before this runs (Shiraz's, at once); the navigation entry keeps the address
+     the page was opened with, so the checkout's details are read from there first */
+  var search = location.search;
+  try {
+    var nav = performance.getEntriesByType("navigation")[0];
+    var at = nav ? nav.name.indexOf("?") : -1;
+    if (at !== -1) search = nav.name.slice(at).split("#")[0];
+  } catch (e) {}
+  var q = new URLSearchParams(search);
+  function pick() {
+    for (var i = 0; i !== arguments.length; i++) { var v = q.get(arguments[i]); if (v) return v; }
+    return "";
+  }
+  var who = {
+    name: pick("CardOwnerName", "name", "full_name"),
+    email: pick("UserEmail", "email", "Email"),
+    phone: pick("InvMobile", "CardOwnerPhone", "phone"),
+    deal: pick("internaldealnumber", "order_number", "order", "invNumber", "order_id")
+  };
+  var test = q.get("nsv_test") === "1";
+  var store = "nsv_who_" + KEY;
+  try {
+    if (who.name || who.email || who.phone || who.deal) sessionStorage.setItem(store, JSON.stringify(who));
+    else { var kept = sessionStorage.getItem(store); if (kept) who = JSON.parse(kept); }
+    if (test) sessionStorage.setItem("nsv_test", "1"); else test = sessionStorage.getItem("nsv_test") === "1";
+  } catch (e) {}
+  var sid = "";
+  try { sid = sessionStorage.getItem("nsv_sid_" + KEY) || ""; } catch (e) {}
+  if (!sid) {
+    sid = "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { sessionStorage.setItem("nsv_sid_" + KEY, sid); } catch (e) {}
+  }
+  /* sent: the questionnaire folds away and the page goes back to its top, so the mockup and the explanation of
+     where the course is come up; a short thank-you line stays right after the send, a later visit shows nothing */
+  function done(now) {
+    window.__nsvBusy = false;
+    if (!now) { root.hidden = true; return; }
+    window.__nsvSentAt = Date.now();
+    top.hidden = true; box.hidden = true; okLine.hidden = false;
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+  }
+  try { if (sessionStorage.getItem("nsv_done_" + KEY) === "1") done(false); } catch (e) {}
+  var boxes = form.querySelectorAll("textarea");
+  function typed() {
+    for (var i = 0; i !== boxes.length; i++) { if (boxes[i].value.replace(/\s+/g, "")) return true; }
+    return false;
+  }
+  form.addEventListener("input", function () { window.__nsvBusy = typed(); });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    msgEmpty.hidden = true; msgErr.hidden = true;
+    if (!typed()) { msgEmpty.hidden = false; return; }
+    var a = [];
+    for (var i = 0; i !== boxes.length; i++) a.push(boxes[i].value);
+    var body = JSON.stringify({ sid: sid, a: a, name: who.name, email: who.email, phone: who.phone, deal: who.deal,
+      hp: (form.querySelector(".nsv-hp") || {}).value || "", test: test, page: location.hostname + location.pathname });
+    btn.disabled = true;
+    var label = btn.textContent;
+    btn.textContent = btn.getAttribute("data-wait");
+    function fail() { btn.disabled = false; btn.textContent = label; msgErr.hidden = false; }
+    fetch(API + "/s/" + KEY, { method: "POST", headers: { "Content-Type": "text/plain" }, body: body, keepalive: true })
+      .then(function (r) {
+        if (r.ok) { try { sessionStorage.setItem("nsv_done_" + KEY, "1"); } catch (e) {} done(true); }
+        else fail();
+      }, fail);
+  });
+})();</script>
+<!-- NSV:END -->
+
     <h1>אתה בפנים.</h1>
     <p class="order" id="order-line" hidden>מספר העסקה: <b id="order-number"></b></p>
     <p class="lead">שלחנו לך מייל עם פרטי הכניסה. להלן שלושת הצעדים שלוקחים חמש דקות - ואז אתה כבר בשיעור הראשון.</p>

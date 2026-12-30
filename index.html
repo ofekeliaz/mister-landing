@@ -875,9 +875,8 @@
   /* questions and answers: the cards keep their own tight spacing */
   .faq .qa p{margin:0;max-width:none}
   .faq .qa .q{margin-bottom:8px;line-height:1.45}
-  /* Niv (6.10.26): no button that follows the reader down the page. The system head keeps room for one under the page: that room goes too */
-  body{padding-bottom:0}
-  .sticky-cta{display:none}
+  /* 6.10.26 Niv turned the following button off. 30.12.26 Ofek asked for it back, phones only: of 2,654 phone visits
+     in a week only 366 got as far as the form. To turn it off again, hide the sticky-cta block here and zero the body bottom padding. */
 
   /* =====================================================================
      MISTER CONFESSIONS · "הניודס הראשון שלי"
@@ -1209,7 +1208,7 @@ fbq('track', 'PageView');
   <!-- the document's box -->
   <div class="needph"><div class="n-ic">📱</div><div class="n-t">צילומי מסך של:<br>מיסטר תפתח לי את השושנה אני רוצה לקבל את מיצי הגוף שלך על הבטן התחתונה שלי.</div></div>
 
-  <a class="cta-green" href="#mockup">👈 מיסטר תראה לי איך לחרמן אותה בהודעות</a>
+  <a class="cta-green" href="#order">👈 מיסטר תראה לי איך לחרמן אותה בהודעות</a>
 </section>
 
 <!-- ============ WHY AM I NOT ... EVERY NIGHT? ============ -->
@@ -1559,6 +1558,21 @@ fbq('track', 'PageView');
   <a href="https://mister.cyou/terms">תקנון ותנאי שימוש</a>
 </footer>
 
+<!-- the button that follows the reader on a phone (30.12.26): shows after a short scroll, goes to the form, gone once the form is on screen -->
+<div class="sticky-cta" id="float-cta"><a href="#order">👈 מיסטר תראה לי איך לחרמן אותה בהודעות</a></div>
+<script>
+(function () {
+  var bar = document.getElementById('float-cta'), order = document.getElementById('order');
+  if (!bar || !order) return;
+  function place() {
+    bar.classList.toggle('on', window.scrollY > 400 && order.getBoundingClientRect().top > window.innerHeight * 0.85);
+  }
+  window.addEventListener('scroll', place, { passive: true });
+  window.addEventListener('resize', place);
+  place();
+})();
+</script>
+
 <!-- their script looks for a sticky button; it is kept here, hidden, so their script stays whole and our design as is -->
 <div hidden><button type="button" id="sticky-cta">אני רוצה את הקורס - <span id="sticky-price">197</span> ₪</button></div>
 
@@ -1599,7 +1613,7 @@ fbq('track', 'PageView');
     }, { passive: true });
 
     document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest && e.target.closest('.cta-green, #sticky-cta');
+      var a = e.target && e.target.closest && e.target.closest('.cta-green, #sticky-cta, .sticky-cta a');
       if (a && a.id !== 'submit') send('cta', {});
     }, true);
 
